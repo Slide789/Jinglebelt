@@ -1,0 +1,19 @@
+# Supabase CLI configuration (local development and function deployment).
+project_id = "jinglebelt"
+
+[api]
+schemas = ["public"]
+
+[auth]
+site_url = "https://slide789.github.io/Jinglebelt/"
+enable_signup = true
+minimum_password_length = 8
+
+[auth.email]
+enable_signup = true
+enable_confirmations = false
+
+# The account function is called before the player has a session,
+# so it is called with the publishable key instead of a user JWT.
+[functions.account]
+verify_jwt = false

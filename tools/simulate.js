@@ -90,6 +90,7 @@ export function runPlayer(type, { start = SEASON_START, end = SEASON_END, seed =
     }
   }
   let activeSeconds = 0;
+  const curve = {};
   for (const [s, e] of sessions) {
     if (s > now) simulateOffline(state, now, s);
     now = s;
@@ -106,6 +107,8 @@ export function runPlayer(type, { start = SEASON_START, end = SEASON_END, seed =
       if (state.research.done.length >= 15) mark('research:15', now);
       if (state.research.done.length >= CONFIG.research.length) mark('research:all', now);
       if (state.wardrobe.owned.length >= 8) mark('wardrobe:8', now);
+      const h = Math.floor((now - start) / 3600000);
+      if (!curve[h]) curve[h] = Math.floor(state.stars);
     }
   }
   if (now < end) simulateOffline(state, now, end);
@@ -114,6 +117,7 @@ export function runPlayer(type, { start = SEASON_START, end = SEASON_END, seed =
   return {
     final: { assign: state.elves.assign, rates: { make: +fr.make.toFixed(2), pack: +fr.pack.toFixed(2), ship: +fr.ship.toFixed(2) }, sleighCap: fm.sleighCapacity, turnaround: +(CONFIG.stations.sleighTurnaround * fm.turnaround).toFixed(2), sps: +((state.sps.best)).toFixed(1) },
     type,
+    curve,
     label: profile.label,
     activeHours: +(activeSeconds / 3600).toFixed(1),
     stars: Math.floor(state.stars),
