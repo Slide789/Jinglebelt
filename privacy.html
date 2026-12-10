@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy – Jinglebelt</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'self'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#1E2A4A">
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/main.css">
+  <script type="module" src="js/privacy.js"></script>
+</head>
+<body>
+  <main class="page">
+    <div class="lang-switch">
+      <a class="btn btn-small" href="index.html">← Jinglebelt</a>
+      <button class="btn btn-small" data-lang="en" type="button">English</button>
+      <button class="btn btn-small" data-lang="de" type="button">Deutsch</button>
+    </div>
+
+    <article lang="en" data-lang-block="en">
+      <h1><img class="logo" src="assets/icons/icon.svg" alt=""> Privacy</h1>
+      <section class="card">
+        <h2>In short</h2>
+        <p>Jinglebelt is a hobby project. It collects as little as possible: no e-mail address, no real name, no tracking, no analytics, no advertising, no cookies for tracking. Fonts and libraries are served from this site, so your browser does not contact third parties for them.</p>
+      </section>
+      <section class="card">
+        <h2>Playing as a guest</h2>
+        <p>Your save game and settings (language, sound) are stored only in your browser (localStorage). Nothing is sent to a server. Clearing your browser data deletes them.</p>
+      </section>
+      <section class="card">
+        <h2>Playing with an account</h2>
+        <p>When you create an account we store:</p>
+        <ul>
+          <li>your <strong>user name</strong> (public: it appears in leaderboards and groups),</li>
+          <li>a <strong>password hash</strong> – handled by our database provider Supabase; we never see your password,</li>
+          <li>a <strong>hash of your recovery code</strong> – the code itself is shown to you once and never stored,</li>
+          <li>your <strong>game data</strong>: save game, stars, leaderboard values, groups, hot chocolate and snowball actions, in-game messages.</li>
+        </ul>
+        <p>Internally the user name is turned into a placeholder address like <code>name@players.jinglebelt.invalid</code>. It cannot receive mail, and no e-mails are ever sent.</p>
+        <p>Public: user name and leaderboard values. Members of your groups can also see your factory (build, elf distribution, star elves and outfits, statistics).</p>
+        <p>To protect the password reset against guessing, the server counts attempts per IP address for a short time. The IP address is only kept as a salted hash and the counters are deleted after one day.</p>
+      </section>
+      <section class="card">
+        <h2>Where the data lives</h2>
+        <p>The game is hosted on GitHub Pages. Accounts and game data are stored with Supabase in the Frankfurt (EU) region. Both providers process technical connection data (such as IP addresses) to deliver the service.</p>
+      </section>
+      <section class="card">
+        <h2>Deleting your data</h2>
+        <p>In <em>More → Account → Delete account</em> you can delete your account and all associated data immediately and permanently.</p>
+      </section>
+      <section class="card">
+        <h2>Contact</h2>
+        <p>Questions? Open an issue at <a href="https://github.com/Slide789/Jinglebelt">github.com/Slide789/Jinglebelt</a>.</p>
+      </section>
+    </article>
+
+    <article lang="de" data-lang-block="de" hidden>
+      <h1><img class="logo" src="assets/icons/icon.svg" alt=""> Datenschutz</h1>
+      <section class="card">
+        <h2>Kurz gesagt</h2>
+        <p>Jinglebelt ist ein Hobbyprojekt und sammelt so wenig wie möglich: keine E-Mail-Adresse, kein Klarname, kein Tracking, keine Analyse-Tools, keine Werbung, keine Tracking-Cookies. Schriften und Bibliotheken werden von dieser Seite selbst ausgeliefert, dein Browser kontaktiert dafür keine Dritten.</p>
+      </section>
+      <section class="card">
+        <h2>Spielen als Gast</h2>
+        <p>Spielstand und Einstellungen (Sprache, Ton) liegen nur in deinem Browser (localStorage). Es wird nichts an einen Server geschickt. Wenn du die Browserdaten löschst, sind sie weg.</p>
+      </section>
+      <section class="card">
+        <h2>Spielen mit Account</h2>
+        <p>Wenn du einen Account erstellst, speichern wir:</p>
+        <ul>
+          <li>deinen <strong>Benutzernamen</strong> (öffentlich: er erscheint in Ranglisten und Gruppen),</li>
+          <li>einen <strong>Passwort-Hash</strong> – verwaltet von unserem Datenbank-Anbieter Supabase; dein Passwort sehen wir nie,</li>
+          <li>einen <strong>Hash deines Wiederherstellungs-Codes</strong> – der Code selbst wird dir einmal angezeigt und nie gespeichert,</li>
+          <li>deine <strong>Spieldaten</strong>: Spielstand, Sterne, Ranglistenwerte, Gruppen, Aktionen mit heißer Schokolade und Schneebällen, Nachrichten im Spiel.</li>
+        </ul>
+        <p>Intern wird der Benutzername auf eine Platzhalter-Adresse wie <code>name@players.jinglebelt.invalid</code> abgebildet. Sie kann keine Mails empfangen, und es werden nie E-Mails verschickt.</p>
+        <p>Öffentlich sind: Benutzername und Ranglistenwerte. Mitglieder deiner Gruppen können außerdem deine Fabrik ansehen (Aufbau, Wichtel-Verteilung, Star-Wichtel mit Outfits, Statistiken).</p>
+        <p>Zum Schutz des Passwort-Zurücksetzens gegen Erraten zählt der Server kurzzeitig Versuche pro IP-Adresse. Die IP-Adresse wird nur als gesalzener Hash gespeichert, die Zähler werden nach einem Tag gelöscht.</p>
+      </section>
+      <section class="card">
+        <h2>Wo die Daten liegen</h2>
+        <p>Das Spiel liegt auf GitHub Pages. Accounts und Spieldaten liegen bei Supabase in der Region Frankfurt (EU). Beide Anbieter verarbeiten technische Verbindungsdaten (z. B. IP-Adressen), um den Dienst bereitzustellen.</p>
+      </section>
+      <section class="card">
+        <h2>Daten löschen</h2>
+        <p>Unter <em>Mehr → Konto → Account löschen</em> löschst du deinen Account und alle zugehörigen Daten sofort und endgültig.</p>
+      </section>
+      <section class="card">
+        <h2>Kontakt</h2>
+        <p>Fragen? Erstelle ein Issue auf <a href="https://github.com/Slide789/Jinglebelt">github.com/Slide789/Jinglebelt</a>.</p>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

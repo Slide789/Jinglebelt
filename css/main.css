@@ -438,3 +438,9 @@ dialog.modal::backdrop { background: rgba(14, 22, 48, .7); }
   .tabbar { left: 50%; transform: translateX(-50%); bottom: 12px; width: 520px; border: 3px solid var(--ink); border-radius: 18px; box-shadow: var(--shadow); padding: 4px; }
   .toasts { bottom: 96px; }
 }
+
+/* privacy page lists */
+.page ul { padding-left: 20px; }
+.page li { margin: 4px 0; }
+.page code { background: var(--snow-2); padding: 1px 6px; border-radius: 6px; word-break: break-all; }
+.page a:not(.btn) { color: var(--blue); }
