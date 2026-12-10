@@ -27,7 +27,7 @@ export default {
   letters_open: 'Open wish lists: {n}', letters_none: 'No wish lists right now',
 
   // lab
-  lab_elves: 'Elves in the lab', lab_speed: 'Research speed {pct}% · {slots} research slot(s)', lab_free_slot: '{n} research slot(s) free – pick something below.',
+  lab_elves: 'Elves in the lab', lab_speed: 'Research speed {pct}% · Research slots: {slots}', lab_free_slot: 'Free research slots: {n} – pick something below.',
   research_tree: 'Inventions', requires: 'Needs', time_left: '{time} left',
   r_turbo_belt: 'Turbo belt', r_turbo_belt_desc: '+25 % making speed.',
   r_sticky_tape: 'Lightning tape', r_sticky_tape_desc: '+25 % wrapping speed.',

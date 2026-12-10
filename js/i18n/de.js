@@ -24,7 +24,7 @@ export default {
   shovel: 'Schaufeln! ({n})', snow_cleared: 'Band freigeschaufelt – gut gemacht!',
   letters_open: 'Offene Wunschzettel: {n}', letters_none: 'Gerade keine Wunschzettel',
 
-  lab_elves: 'Wichtel im Labor', lab_speed: 'Forschungstempo {pct} % · {slots} Forschungsplatz/-plätze', lab_free_slot: '{n} Forschungsplatz/-plätze frei – such dir unten etwas aus.',
+  lab_elves: 'Wichtel im Labor', lab_speed: 'Forschungstempo {pct} % · Forschungsplätze: {slots}', lab_free_slot: 'Freie Forschungsplätze: {n} – such dir unten etwas aus.',
   research_tree: 'Erfindungen', requires: 'Braucht', time_left: 'noch {time}',
   r_turbo_belt: 'Turbo-Fließband', r_turbo_belt_desc: '+25 % Herstellungstempo.',
   r_sticky_tape: 'Blitz-Klebeband', r_sticky_tape_desc: '+25 % Verpackungstempo.',
@@ -124,7 +124,7 @@ export default {
   trait_shoveler: 'Schneeschipper', trait_shoveler_desc: 'Schneebälle wirken nur halb so stark',
   trait_cocoalover: 'Kakao-Kenner', trait_cocoalover_desc: 'Ereignisse dauern 25 % länger',
   trait_earlybird: 'Frühaufsteher', trait_earlybird_desc: 'Schlitten warten 25 % kürzer',
-  item_hat_zipfel: 'Klassische Zipfelmütze', item_hat_beanie: 'Beanie', item_hat_bucket: 'Bucket Hat', item_hat_crown: 'Partykrone', item_hat_earmuffs: 'Ohrenschützer', item_hat_antlers: 'Geweih',
+  item_hat_zipfel: 'Klassische Zipfelmütze', item_hat_beanie: 'Beanie', item_hat_bucket: 'Fischerhut', item_hat_crown: 'Partykrone', item_hat_earmuffs: 'Ohrenschützer', item_hat_antlers: 'Geweih',
   item_scarf_knit: 'Strickschal', item_scarf_candy: 'Zuckerstangen-Schal', item_scarf_stripes: 'Ringelschal', item_scarf_gold: 'Goldener Schal', item_scarf_aurora: 'Polarlicht-Schal',
   item_shoes_sneaker: 'Sneaker', item_shoes_boots: 'Schneestiefel', item_shoes_curly: 'Wichtel-Schnabelschuhe', item_shoes_skates: 'Schlittschuhe',
   item_acc_sunglasses: 'Sonnenbrille', item_acc_headphones: 'Kopfhörer', item_acc_bell: 'Glöckchen', item_acc_candycane: 'Zuckerstange', item_acc_star: 'Taschenstern',

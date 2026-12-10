@@ -85,7 +85,7 @@ img, svg { display: block; }
 /* ---------------------------------------------------------------- layout */
 .layout { padding: 8px 10px calc(var(--tabbar-h) + var(--safe-b) + 16px); max-width: 560px; margin: 0 auto; }
 .side { display: none; }
-main:focus { outline: none; }
+main:focus, [tabindex="-1"]:focus { outline: none; box-shadow: none; }
 .screen { display: flex; flex-direction: column; gap: 10px; }
 .screen-title { color: var(--snow); display: flex; align-items: center; gap: 8px; font-size: 1.5rem; padding: 4px 2px; }
 .screen-title .icon { width: 30px; height: 30px; }
@@ -169,7 +169,7 @@ main:focus { outline: none; }
 .workbench .elf.worker { width: 52px; height: 68px; transform-origin: bottom center; }
 .workbench:active .elf.worker { transform: scale(.94) rotate(-4deg); }
 .no-help .workbench { cursor: default; }
-.app:not(.reduced) .station-make .workbench .elf.worker { animation: bob 1.2s ease-in-out infinite; }
+.station-make .workbench .elf.worker { animation: bob 1.2s ease-in-out infinite; }
 .progress-ring { position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; border-radius: 50%; background: conic-gradient(var(--green) calc(var(--p, 0) * 360deg), var(--snow-2) 0); border: 2px solid var(--ink); }
 .puff { position: absolute; top: 8px; left: 50%; font-family: var(--font-head); font-weight: 700; font-size: 1.3rem; color: var(--green-text); animation: puff .6s ease-out forwards; pointer-events: none; }
 .station-body { display: flex; gap: 12px; align-items: center; margin-top: 8px; }
@@ -229,7 +229,7 @@ main:focus { outline: none; }
 .flying-sleigh { position: absolute; left: 10px; bottom: 10px; width: 150px; animation: takeoff 2.1s ease-in forwards; pointer-events: none; }
 .flying-sleigh .sleigh { width: 150px; height: 75px; }
 .float-gain { position: absolute; left: 60%; bottom: 30px; font-family: var(--font-head); font-weight: 700; font-size: 1.2rem; color: var(--lamp); text-shadow: 0 2px 0 var(--ink); animation: floatup 1.5s ease-out forwards; pointer-events: none; }
-.app:not(.reduced) .reindeer { animation: trot .5s ease-in-out infinite alternate; }
+.reindeer { animation: trot .5s ease-in-out infinite alternate; }
 
 .letters-strip { display: flex; align-items: center; gap: 10px; background: var(--lamp); border: 3px solid var(--ink); border-radius: 16px; padding: 10px 14px; font-weight: 800; text-decoration: none; box-shadow: var(--shadow); }
 
