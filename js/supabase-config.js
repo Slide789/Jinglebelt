@@ -3,8 +3,8 @@
 // functions allow. NEVER put a secret or service-role key here.
 // Leave `url` empty to run the game in offline guest mode only.
 export default {
-  url: '',
-  publishableKey: '',
+  url: 'https://wignbtfcmvrlidtskviu.supabase.co',
+  publishableKey: 'sb_publishable_rp8_8rnjcComFReAQdK3rQ_bjuoAPdT',
   // user names are mapped to <name>@<playerEmailDomain>; must match the PLAYER_EMAIL_DOMAIN secret of the edge function
   playerEmailDomain: 'players.jinglebelt.invalid',
 };
