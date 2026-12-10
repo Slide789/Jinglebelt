@@ -2,6 +2,7 @@
 
 ## v1.0.0 – 2026-12-10
 
+The first release of Jinglebelt, a Christmas factory game for the browser.
 
 **Play:** https://slide789.github.io/Jinglebelt/
 
