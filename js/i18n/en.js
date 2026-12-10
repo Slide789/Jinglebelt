@@ -171,10 +171,11 @@ export default {
   logged_in_as: 'Signed in as', logout: 'Sign out', sync_now: 'Sync now',
   sync_ok: 'Saved in the cloud at {time}', sync_error: 'Not synced – will retry automatically.', sync_pending: 'Not synced yet.',
   sync_clamped: 'The server could not confirm all of your stars and corrected your score.',
+  sync_rejected: 'The server could not confirm this save. Your online score stays where it was.',
   recovery_code: 'Recovery code', recovery_regen: 'Create a new code', recovery_regen_text: 'With your user name and this code you can set a new password. Creating a new one makes the old one invalid.',
   recovery_show_text: 'Write this code down and keep it safe. It is shown only once – we store only a hash.',
   recovery_show_hint: 'Without e-mail, this code is the only way back into your account if you forget your password.', saved_it: "I've saved it",
-  delete_account: 'Delete account', delete_account_text: 'Deletes your account and all of its data for good: save game, rankings, groups you own, messages.',
+  delete_account: 'Delete account', delete_account_text: 'Deletes your account and all of its data for good: save game, rankings, group memberships, messages and your recovery code.',
   type_username_to_confirm: 'Type your user name to confirm', account_deleted: 'Your account and all data were deleted.',
   welcome_user: 'Welcome back, {name}!',
 

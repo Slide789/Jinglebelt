@@ -113,7 +113,7 @@ export class SupabaseBackend {
   // ---------------------------------------------------------------- saves
   async loadSave() {
     const r = await this.rpc('load_save');
-    return r ? { save: r.save, acceptedStars: r.accepted_stars } : null;
+    return r ? { save: r.save, acceptedStars: r.accepted_stars, stardust: r.stardust } : null;
   }
 
   async sync(save, view, { beacon = false } = {}) {
@@ -129,7 +129,12 @@ export class SupabaseBackend {
       return null;
     }
     const r = await this.rpc('sync_progress', args);
-    return { status: r.status, acceptedStars: r.accepted_stars, effects: r.effects ?? [], unread: r.unread ?? 0 };
+    return { status: r.status, acceptedStars: r.accepted_stars, effects: r.effects ?? [], unread: r.unread ?? 0, stardust: r.stardust };
+  }
+
+  async seasons() {
+    const rows = await this.rpc('get_seasons');
+    return rows.map((r) => ({ id: r.id, key: r.key, start: r.starts_at, end: r.ends_at }));
   }
 
   // ---------------------------------------------------------------- boards

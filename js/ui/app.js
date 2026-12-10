@@ -3,7 +3,7 @@
 import { CONFIG } from '../config.js';
 import { createState, migrate, factoryView } from '../core/state.js';
 import { tick, catchUp, incomePerMinute } from '../core/game.js';
-import { seasonAt, secondsLeft } from '../core/season.js';
+import { seasonAt, secondsLeft, setKnownSeasons } from '../core/season.js';
 import { t, setLanguage, getLanguage } from './i18n.js';
 import { $, $$, esc, setText } from './dom.js';
 import { icon } from './sprites.js';
@@ -70,6 +70,9 @@ export class App {
   async start(root) {
     this.root = root;
     this.buildShell();
+    if (this.backend.seasons) {
+      try { setKnownSeasons(await this.backend.seasons()); } catch { /* offline: built-in list */ }
+    }
     this.session = await this.backend.getSession().catch(() => null);
     let state = this.loadLocal();
     if (this.session) {
@@ -385,7 +388,8 @@ export class App {
       const cloud = await this.backend.loadSave();
       if (!cloud?.save) return local;
       const remote = migrate(cloud.save, this.now());
-      remote.stars = Math.min(remote.stars, cloud.acceptedStars ?? remote.stars);
+      remote.stars = Math.min(remote.stars, Number(cloud.acceptedStars ?? remote.stars));
+      if (typeof cloud.stardust === 'number') remote.stardust = cloud.stardust;
       if (!local || local.seasonId !== remote.seasonId) return remote.seasonId >= (local?.seasonId ?? -1) ? remote : local;
       // same season: the further one wins, ties go to the newer save
       if (remote.stars > local.stars || (remote.stars === local.stars && remote.savedAt > local.savedAt)) return remote;
@@ -415,10 +419,16 @@ export class App {
   applySyncResult(res) {
     const s = this.state;
     this.syncState.accepted = res;
-    if (res.status === 'clamped' && typeof res.acceptedStars === 'number' && res.acceptedStars < s.stars) {
-      s.stars = res.acceptedStars;
+    const accepted = Number(res.acceptedStars);
+    if (res.status === 'clamped' && Number.isFinite(accepted) && accepted < s.stars) {
+      s.stars = accepted;
       toast(this, t('sync_clamped'), 'error');
     }
+    if (res.status === 'rejected') toast(this, t('sync_rejected'), 'error');
+    if (res.status === 'season_mismatch' && this.backend.seasons) {
+      this.backend.seasons().then((list) => { setKnownSeasons(list); }).catch(() => {});
+    }
+    if (typeof res.stardust === 'number' && res.stardust !== s.stardust) s.stardust = res.stardust;
     if (Array.isArray(res.effects)) this.applyEffects(res.effects);
     if (typeof res.unread === 'number') this.unreadCount = res.unread;
   }

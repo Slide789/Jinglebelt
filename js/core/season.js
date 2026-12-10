@@ -66,7 +66,14 @@ export function nextSeason(prev, cfg = CONFIG.season) {
 }
 
 /** Season active at `now`. Seasons beyond the known list are generated automatically. */
-export function seasonAt(now, known = CONFIG.season.known) {
+let KNOWN = CONFIG.season.known;
+
+/** Replace the built-in season list with the server's (the server is the source of truth). */
+export function setKnownSeasons(list) {
+  if (Array.isArray(list) && list.length) KNOWN = list.map(({ id, key, start, end }) => ({ id, key, start, end }));
+}
+
+export function seasonAt(now, known = KNOWN) {
   const list = known.map(normalise).sort((a, b) => a.startMs - b.startMs);
   if (now < list[0].startMs) return list[0];
   for (const s of list) if (now >= s.startMs && now < s.endMs) return s;

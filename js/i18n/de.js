@@ -162,10 +162,11 @@ export default {
   logged_in_as: 'Angemeldet als', logout: 'Abmelden', sync_now: 'Jetzt abgleichen',
   sync_ok: 'Um {time} in der Cloud gespeichert', sync_error: 'Nicht abgeglichen – neuer Versuch folgt automatisch.', sync_pending: 'Noch nicht abgeglichen.',
   sync_clamped: 'Der Server konnte nicht alle Sterne bestätigen und hat deinen Stand korrigiert.',
+  sync_rejected: 'Der Server konnte diesen Spielstand nicht bestätigen. Dein Online-Stand bleibt, wie er war.',
   recovery_code: 'Wiederherstellungs-Code', recovery_regen: 'Neuen Code erzeugen', recovery_regen_text: 'Mit Benutzername und diesem Code setzt du ein neues Passwort. Ein neuer Code macht den alten ungültig.',
   recovery_show_text: 'Schreib dir diesen Code auf und bewahre ihn gut auf. Er wird nur einmal angezeigt – wir speichern nur einen Hash.',
   recovery_show_hint: 'Ohne E-Mail ist dieser Code der einzige Weg zurück in deinen Account, falls du dein Passwort vergisst.', saved_it: 'Habe ich gespeichert',
-  delete_account: 'Account löschen', delete_account_text: 'Löscht deinen Account und alle Daten endgültig: Spielstand, Ranglisten, eigene Gruppen, Nachrichten.',
+  delete_account: 'Account löschen', delete_account_text: 'Löscht deinen Account und alle Daten endgültig: Spielstand, Ranglisten, Gruppenmitgliedschaften, Nachrichten und deinen Wiederherstellungs-Code.',
   type_username_to_confirm: 'Gib zur Bestätigung deinen Benutzernamen ein', account_deleted: 'Dein Account und alle Daten wurden gelöscht.',
   welcome_user: 'Willkommen zurück, {name}!',
 
